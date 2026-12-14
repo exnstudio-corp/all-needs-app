@@ -1,0 +1,13 @@
+{
+  "appId": "com.allneeds.app",
+  "appName": "All Needs",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

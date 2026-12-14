@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All Needs — Phone Accessories &amp; Repair Parts</title>
+<meta name="description" content="All Needs is your one-stop shop for phone accessories and repair parts — screens, batteries, charging engines, and more. Browse stock, new arrivals, and order straight to WhatsApp.">
+<meta name="keywords" content="phone accessories, phone repair parts, phone screens, charging port, phone battery, Zambia phone parts, All Needs">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="All Needs">
+<meta property="og:locale" content="en_ZM">
+<meta property="og:title" content="All Needs — Phone Accessories & Repair Parts">
+<meta property="og:description" content="Browse phone accessories and repair parts in stock, and order straight to WhatsApp.">
+<meta property="og:image" content="./assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#131921">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="All Needs">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="./assets/logo.png" type="image/png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Store",
+      "@id": "/#store",
+      "name": "All Needs",
+      "description": "Phone accessories and repair parts — screens, batteries, charging engines, pouches, and more, with new items and a photo gallery of stock.",
+      "url": "/",
+      "priceRange": "$$",
+      "areaServed": "ZM"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "/#website",
+      "name": "All Needs",
+      "url": "/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does All Needs sell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All Needs sells phone accessories and repair parts, including screens, batteries, charging engines, pouches, screen protectors, and other phone-repair components. Stock, New, and Misc sections list what's currently available, and a Gallery shows photos of shop items."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I order an item from All Needs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open any item, choose how many you'd like, and tap Order Now — it opens a pre-filled WhatsApp message to the merchant with the item, quantity, and price so they can confirm availability and arrange payment and pickup or delivery."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the Misc section for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Misc lists parts intended for professional phone repairers, which require extra caution to install or use safely."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I suggest an item All Needs doesn't currently stock?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — a suggestion box is available in the Misc section for requesting items you'd like the merchant to stock."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<noscript>
+  <div style="max-width:640px;margin:40px auto;padding:20px;font-family:sans-serif;color:#20242a;background:#eef0f2;border-radius:8px;">
+    <h1 style="font-size:18px;">All Needs — Phone Accessories &amp; Repair Parts</h1>
+    <p>All Needs sells phone accessories and repair parts — screens, batteries, charging engines, pouches, and more — organized into Stock, New, and Misc (professional-repairer) sections, plus a photo Gallery. Enable JavaScript to browse current stock, prices, and place orders via WhatsApp.</p>
+  </div>
+</noscript>
+
+<header class="hero" id="siteHeader">
+  <div class="page">
+    <div class="hero-row">
+      <div class="hero-brand">
+        <img src="./assets/logo.png" alt="All Needs logo" class="hero-logo" id="siteLogo">
+        <div class="hero-titles">
+          <h1>All Needs</h1>
+          <p>Phone Accessories &amp; Repair Parts</p>
+        </div>
+      </div>
+      <button type="button" class="hero-search" id="searchToggle" aria-label="Search" title="Search">
+        <span class="hero-search-label">Search All Needs</span>
+        <span class="hero-search-go"><i class="fa-solid fa-magnifying-glass"></i></span>
+      </button>
+      <div class="hero-actions">
+        <button class="icon-btn" id="installAppBtn" aria-label="Install app" title="Install app" hidden>
+          <i class="fa-solid fa-download"></i>
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+        <a class="hero-account" href="./dashboard.html" aria-label="Merchant login" title="Merchant login">
+          <span class="hero-account-small">Merchant</span>
+          <span class="hero-account-main"><i class="fa-solid fa-user"></i><span class="hero-account-text">Login</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Sections">
+  <div class="topnav-inner">
+    <button class="nav-tab" data-section="stock" aria-current="true" title="Stock" aria-label="Stock"><i class="fa-solid fa-boxes-stacked nav-icon"></i><span class="nav-label">Stock</span></button>
+    <button class="nav-tab" data-section="new" title="New" aria-label="New"><i class="fa-solid fa-star nav-icon"></i><span class="nav-label">New</span></button>
+    <button class="nav-tab" data-section="misc" title="Misc" aria-label="Misc"><i class="fa-solid fa-toolbox nav-icon"></i><span class="nav-label">Misc</span></button>
+    <button class="nav-tab" data-section="gallery" title="Gallery" aria-label="Gallery"><i class="fa-solid fa-images nav-icon"></i><span class="nav-label">Gallery</span></button>
+    <div class="nav-spacer"></div>
+    <div class="layout-toggle" role="group" aria-label="Layout">
+      <button data-layout="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><i class="fa-solid fa-table-cells"></i></button>
+      <button data-layout="list" aria-pressed="false" aria-label="List view" title="List view"><i class="fa-solid fa-list"></i></button>
+    </div>
+    <button class="nav-collapse-btn icon-btn" id="navCollapseBtn" aria-label="Collapse menu" title="Collapse menu">
+      <i class="fa-solid fa-angles-left"></i>
+    </button>
+  </div>
+</nav>
+
+<div class="app-content" id="appContent">
+
+
+<main class="section-body">
+  <div class="page">
+    <div class="misc-warning" id="miscWarningBanner" hidden>
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <span>Items in Misc are intended for professional repairers only and require additional caution to use.</span>
+    </div>
+    <div class="section-heading">
+      <h2 id="sectionHeadingTitle">Available items</h2>
+      <div class="section-heading-right">
+        <span class="section-count" id="sectionCount"></span>
+        <div class="layout-toggle layout-toggle-inline" role="group" aria-label="Layout">
+          <button data-layout="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><i class="fa-solid fa-table-cells"></i></button>
+          <button data-layout="list" aria-pressed="false" aria-label="List view" title="List view"><i class="fa-solid fa-list"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="filter-bar" id="storeFilters" aria-label="Filter items"></div>
+    <div class="items-wrap is-grid" id="itemsWrap"></div>
+
+    <div class="gallery-grid" id="galleryGrid" hidden></div>
+
+    <section class="suggest-box" id="suggestBox" hidden>
+      <h3>Suggest an item</h3>
+      <p class="sub">Don't see what you need? Let the merchant know and we'll try to stock it.</p>
+      <form id="suggestForm">
+        <div class="field">
+          <label for="suggestMessage">What should we stock?</label>
+          <textarea id="suggestMessage" name="message" maxlength="400" placeholder="e.g. Screen protectors for Tecno Spark 20" required></textarea>
+        </div>
+        <div class="field">
+          <label for="suggestContact">Your contact (optional)</label>
+          <input id="suggestContact" name="contact" type="text" maxlength="80" placeholder="Phone number or WhatsApp">
+        </div>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i>Send suggestion</button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a class="footer-top" href="#siteHeader">Back to top</a>
+  <div class="page">
+    <p>All Needs — quality phone accessories &amp; repair parts.</p>
+    <div class="social-links">
+      <div class="social-link">
+        <span class="social-label">Connect with us on WhatsApp</span>
+        <a href="https://chat.whatsapp.com/LJaeRSwQiXa3QvDFDKjcFy" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-whatsapp" title="Join our WhatsApp group" aria-label="Join our WhatsApp group">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#06210f" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38c1.44.79 3.06 1.2 4.71 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.86 9.86 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.18 8.18 0 0 1-1.26-4.36c0-4.54 3.7-8.24 8.25-8.24m-4.53 4.7c-.16 0-.42.06-.64.31s-.85.83-.85 2.02.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.65.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28s-1.44-.71-1.66-.79-.39-.12-.55.12-.63.79-.78.96c-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47"/></svg>
+          <span>Join our WhatsApp</span>
+        </a>
+      </div>
+      <div class="social-link">
+        <span class="social-label">Follow us on Facebook</span>
+        <a href="https://www.facebook.com/share/1LpgpRBnnN/" target="_blank" rel="noopener noreferrer" class="social-btn social-btn-facebook" title="Visit our Facebook page" aria-label="Visit our Facebook page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true"><path d="M22 12.06C22 6.51 17.52 2 12 2S2 6.51 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"/></svg>
+          <span>Facebook Page</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.app-content -->
+
+<!-- search overlay -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-bar">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" placeholder="Search by name, model, or keyword…" autocomplete="off">
+    <button class="icon-btn" id="searchClose" aria-label="Close search" title="Close search"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="filter-bar search-filters" id="searchFilters" aria-label="Filter results"></div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<!-- misc first-visit warning modal -->
+<div class="modal-backdrop" id="miscModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="miscModalTitle">
+    <div class="modal-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 id="miscModalTitle">Professional-use items</h3>
+    <p>The parts listed under Misc are intended only for professional repairers and require additional caution to install or use. Proceed carefully.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="miscModalOk">Understood</button>
+    </div>
+  </div>
+</div>
+
+<!-- order quantity modal -->
+<div class="modal-backdrop" id="orderModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal-icon"><i class="fa-brands fa-whatsapp"></i></div>
+    <h3 id="orderModalTitle">How many would you like?</h3>
+    <p id="orderModalItemName"></p>
+    <form id="orderQuantityForm">
+      <div class="field">
+        <label for="orderQuantityInput">Quantity</label>
+        <input type="number" id="orderQuantityInput" min="1" step="1" required autocomplete="off">
+        <div class="field-hint" id="orderQuantityHint"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="orderModalCancel">Cancel</button>
+        <button type="submit" class="btn btn-order"><i class="fa-brands fa-whatsapp"></i>Continue to WhatsApp</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- item / announcement detail modal -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal modal-detail" role="dialog" aria-modal="true" aria-labelledby="detailModalName">
+    <button class="modal-close" id="detailModalClose" aria-label="Close" title="Close">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="detail-thumb-wrap" id="detailModalImageWrap" hidden>
+      <button class="detail-thumb-btn" id="detailModalThumbBtn" title="View full screen" aria-label="View image full screen">
+        <img id="detailModalImage" alt="">
+        <span class="detail-thumb-hint"><i class="fa-solid fa-expand"></i></span>
+      </button>
+      <div class="detail-thumbs" id="detailModalThumbs"></div>
+    </div>
+    <span class="detail-type" id="detailModalType"></span>
+    <span class="station-badge" id="detailModalStationBadge" hidden><i class="fa-solid fa-location-dot"></i><span id="detailModalStationLabel"></span></span>
+    <h3 id="detailModalName"></h3>
+    <span class="item-price" id="detailModalPrice"></span>
+    <span class="stock-tag detail-stock-tag" id="detailModalStock"></span>
+    <p class="detail-description" id="detailModalDescription"></p>
+    <span class="detail-posted" id="detailModalPosted"></span>
+    <div class="modal-actions detail-actions">
+      <button class="btn btn-ghost" id="detailModalCloseBtn">Close</button>
+      <button class="btn btn-order" id="detailModalOrderBtn" title="Order this item on WhatsApp"><i class="fa-brands fa-whatsapp"></i>Order now</button>
+    </div>
+  </div>
+</div>
+
+<!-- full-screen image lightbox: used by the detail modal's thumbnail and by the Gallery grid -->
+<div class="modal-backdrop lightbox-backdrop" id="lightboxModal">
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Full screen image">
+    <div class="lightbox-toolbar">
+      <span class="lightbox-caption" id="lightboxCaption"></span>
+      <div class="lightbox-actions">
+        <button class="icon-btn" id="lightboxDownload" title="Download image" aria-label="Download image">
+          <i class="fa-solid fa-download"></i>
+        </button>
+        <button class="icon-btn" id="lightboxClose" title="Close" aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightboxImage" alt="">
+    </div>
+  </div>
+</div>
+
+<button type="button" class="scroll-bottom-btn scroll-top-btn" id="scrollTopBtn" title="Back to top" aria-label="Back to top" hidden>
+  <i class="fa-solid fa-arrow-up"></i>
+  <span class="scroll-bottom-label">Top</span>
+</button>
+
+<button type="button" class="scroll-bottom-btn" id="scrollBottomBtn" title="Scroll to bottom" aria-label="Scroll to bottom" hidden>
+  <i class="fa-solid fa-arrow-down"></i>
+  <span class="scroll-bottom-label">Bottom</span>
+</button>
+
+<div class="toast-container" id="toastContainer" aria-live="polite" role="status"></div>
+
+<script src="./js/icons.js"></script>
+<script src="./js/ui-shell.js"></script>
+<script src="./js/pwa.js"></script>
+<script src="./js/toast.js"></script>
+<script src="./js/app-config.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/whatsapp.js"></script>
+<script src="./js/filters.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>

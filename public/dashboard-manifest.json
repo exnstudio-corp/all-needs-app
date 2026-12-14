@@ -1,0 +1,20 @@
+{
+  "name": "All Needs — Merchant Dashboard",
+  "short_name": "AN Dashboard",
+  "description": "Manage stock, pricing, the gallery, and inbox for the All Needs storefront.",
+  "id": "./dashboard.html",
+  "start_url": "./dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#eaeded",
+  "theme_color": "#131921",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

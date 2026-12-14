@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create a merchant account — All Needs</title>
+<meta name="description" content="Create an All Needs merchant account: a dashboard for phone accessories and repair parts stock, pricing and orders.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="/signup.html">
+<meta name="theme-color" content="#131921">
+<link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/signup.css">
+</head>
+<body>
+<header class="hero">
+  <div class="page">
+    <div class="hero-row">
+      <a class="hero-brand" href="./index.html" style="text-decoration:none;color:inherit">
+        <img src="./assets/logo.png" alt="All Needs logo" class="hero-logo">
+        <div class="hero-titles"><h1>All Needs</h1><p>Merchant accounts</p></div>
+      </a>
+      <div class="hero-actions">
+        <a class="hero-account" href="./dashboard.html" title="Merchant login"><span class="hero-account-main"><i class="fa-solid fa-user"></i><span class="hero-account-text">Login</span></span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="signup-main">
+  <div class="page signup-page">
+    <h1 class="signup-title">Create your merchant account</h1>
+    <p class="signup-lead">All Needs is a premium service, currently available only in Zambia. Complete the three steps below. After you pay, we'll email your login details.</p>
+
+    <div class="signup-warning" role="note">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      <div>
+        <strong>Please read before signing up.</strong>
+        <ul>
+          <li>All Needs is for <strong>phone accessories and related phone-repair parts only</strong>. Listing anything else is not allowed and may lead to suspension of your account.</li>
+          <li><strong>Payments are non-refundable</strong> once paid.</li>
+        </ul>
+      </div>
+    </div>
+
+    <form id="signupForm" class="signup-form" novalidate>
+      <!-- honeypot: hidden from people, filled in by bots -->
+      <input type="text" name="fax_ref_code" tabindex="-1" autocomplete="off" data-lpignore="true" class="hp-field" aria-hidden="true">
+
+      <fieldset class="signup-part">
+        <legend><span class="part-no">1</span> About you and your business</legend>
+        <div class="grid-2">
+          <div class="field"><label for="firstName">First name</label><input id="firstName" name="first_name" required maxlength="60" autocomplete="given-name"></div>
+          <div class="field"><label for="lastName">Last name</label><input id="lastName" name="last_name" required maxlength="60" autocomplete="family-name"></div>
+          <div class="field span-2"><label for="businessName">Business name</label><input id="businessName" name="business_name" required maxlength="80" autocomplete="organization"></div>
+          <div class="field span-2">
+            <label for="businessType">Business type</label>
+            <select id="businessType" name="business_type" required>
+              <option value="">Choose…</option>
+              <option value="phone_shop">Phone accessories shop</option>
+              <option value="repair_shop">Phone repair shop</option>
+              <option value="wholesale">Wholesaler / distributor</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="signup-part">
+        <legend><span class="part-no">2</span> Branches and contact</legend>
+        <div class="grid-2">
+          <div class="field">
+            <label for="branches">How many shop branches do you have?</label>
+            <input id="branches" name="branches" type="number" min="1" max="50" step="1" value="1" required>
+            <div class="field-hint">Each branch gets its own dashboard login.</div>
+          </div>
+          <div class="field" id="connectField" hidden>
+            <span class="field-label">Would you need to connect your branches to your account?</span>
+            <div class="radio-row">
+              <label><input type="radio" name="connect_branches" value="yes"> Yes</label>
+              <label><input type="radio" name="connect_branches" value="no" checked> No</label>
+            </div>
+            <div class="field-hint">Connecting branches adds extra setup, which we'll confirm with you.</div>
+          </div>
+          <div class="field span-2">
+            <label for="whatsapp">Business WhatsApp number for orders</label>
+            <input id="whatsapp" name="whatsapp" type="tel" required placeholder="+260 97 123 4567" autocomplete="tel">
+            <div class="field-hint">Include the country code. Customers' order messages will go to this number.</div>
+          </div>
+          <div class="field span-2">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required maxlength="120" autocomplete="email">
+            <div class="field-hint">We'll send your login details here.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="signup-part">
+        <legend><span class="part-no">3</span> Choose a plan and pay</legend>
+        <div class="plan-grid">
+          <label class="plan-card">
+            <input type="radio" name="plan" value="basic" required>
+            <span class="plan-name">Basic</span>
+            <span class="plan-price">$19<small>/mo</small></span>
+            <span class="plan-kwacha" data-kwacha="19" data-kwacha-unit="mo"></span>
+            <ul class="plan-list">
+              <li>One shop (no extra branches)</li>
+              <li>Manual prices only (no per-model pricing)</li>
+              <li>Stock, Misc, New and Gallery view</li>
+              <li>Low-stock alerts</li>
+              <li>No Gallery uploads, no phone photo uploads</li>
+              <li>No Inbox message features</li>
+              <li>Cannot add custom item types</li>
+            </ul>
+          </label>
+          <label class="plan-card plan-card-premium">
+            <input type="radio" name="plan" value="premium">
+            <span class="plan-badge">Recommended</span>
+            <span class="plan-name">Premium</span>
+            <span class="plan-price">$50<small>/mo</small></span>
+            <span class="plan-kwacha" data-kwacha="50" data-kwacha-unit="mo"></span>
+            <span class="plan-price-alt">or $500/yr <span class="plan-save">save 17%</span></span>
+            <span class="plan-kwacha" data-kwacha="500" data-kwacha-unit="yr"></span>
+            <ul class="plan-list">
+              <li>Everything in Basic</li>
+              <li>Multiple branches under your account</li>
+              <li>Per-model pricing that updates every item</li>
+              <li>Phone photo uploads and Gallery uploads</li>
+              <li>Full Inbox with messages from All Needs</li>
+              <li>Custom item types</li>
+              <li>Priority support</li>
+            </ul>
+          </label>
+        </div>
+        <input type="hidden" name="billing" id="billingField" value="monthly">
+        <div class="billing-row" id="billingRow" hidden>
+          <span class="field-label">Billing</span>
+          <div class="radio-row">
+            <label><input type="radio" name="billing_choice" value="monthly" checked> Monthly ($50)</label>
+            <label><input type="radio" name="billing_choice" value="yearly"> Yearly ($500)</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Payment method</span>
+          <div class="pay-grid">
+            <label class="pay-card"><input type="radio" name="payment_method" value="mtn" required> <span><i class="fa-solid fa-mobile-screen"></i> MTN Mobile Money</span></label>
+            <label class="pay-card"><input type="radio" name="payment_method" value="airtel"> <span><i class="fa-solid fa-mobile-screen"></i> Airtel Money</span></label>
+            <label class="pay-card pay-card-disabled" aria-disabled="true"><input type="radio" name="payment_method" value="bank" disabled> <span><i class="fa-solid fa-building-columns"></i> Bank transfer <em>(coming soon)</em></span></label>
+          </div>
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" name="accepted_scope" required> I confirm All Needs is used only for phone accessories and related phone-repair items.</label>
+          <label><input type="checkbox" name="accepted_no_refund" required> I understand payments are non-refundable once paid.</label>
+          <label><input type="checkbox" name="accepted_terms" required> I accept the <a href="./terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="./privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</label>
+        </div>
+      </fieldset>
+
+      <p id="signupError" class="signup-error" role="alert" hidden></p>
+      <div class="signup-actions">
+        <button type="submit" class="btn btn-primary btn-lg" id="signupSubmit"><i class="fa-solid fa-paper-plane"></i>Submit request</button>
+      </div>
+    </form>
+
+    <section id="paymentPanel" class="payment-panel" hidden aria-live="polite">
+      <h2><i class="fa-solid fa-circle-check"></i> Request received</h2>
+      <p>Your reference is <strong id="refCode"></strong>. Keep it for your records.</p>
+      <p><strong>To activate your account, send <span id="payAmount"></span> to:</strong></p>
+      <div class="pay-details">
+        <div><span class="pay-label" id="payMethodLabel"></span><span class="pay-value" id="payNumber"></span></div>
+        <div><span class="pay-label">Account name</span><span class="pay-value" id="payName"></span></div>
+      </div>
+      <button type="button" class="btn btn-primary" id="copyNumberBtn"><i class="fa-solid fa-copy"></i>Copy number</button>
+      <p class="pay-notice"><i class="fa-solid fa-envelope"></i> Once your payment is confirmed, the All Needs team will email your login details to <strong id="payEmail"></strong>. Please check your spam folder if you don't see it.</p>
+      <p class="pay-notice"><strong>Reminder:</strong> payments are non-refundable.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="page footer-links">
+    <a href="./index.html">Home</a><a href="./about.html">About</a><a href="./terms.html">Terms</a><a href="./privacy.html">Privacy</a>
+  </div>
+</footer>
+
+<script src="./js/app-config.js"></script>
+<script src="./js/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sell — All Needs</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#131921">
+<link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/signup.css">
+<link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+<header class="hero"><div class="page"><div class="hero-row">
+  <a class="hero-brand" href="./dashboard.html" style="text-decoration:none;color:inherit">
+    <img src="./assets/logo.png" alt="All Needs logo" class="hero-logo">
+    <div class="hero-titles"><h1>Sell</h1><p id="sellWho">Record a sale</p></div>
+  </a>
+  <div class="hero-actions">
+    <a class="hero-account" href="./dashboard.html" title="Back to dashboard"><span class="hero-account-main"><i class="fa-solid fa-gauge"></i><span class="hero-account-text">Dashboard</span></span></a>
+  </div>
+</div></div></header>
+
+<main class="section-body"><div class="page">
+  <div class="dash-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="sellSearch" placeholder="Search items you can sell…" autocomplete="off" aria-label="Search items to sell">
+  </div>
+  <div class="filter-bar" id="sellFilters" aria-label="Filter items"></div>
+  <div class="notice notice-offline" id="offlineNote" hidden>You are offline. Showing the last stock list saved on this phone.</div>
+  <div class="notice notice-pending" id="pendingNote" hidden></div>
+  <div class="items-wrap is-grid" id="sellList"></div>
+</div></main>
+
+<!-- Sell flow: 1 Sell · 2 Model and units · 3 Price · 4 Confirm -->
+<div class="modal-backdrop" id="sellModal">
+  <div class="modal sell-modal" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
+    <div class="sell-steps" id="sellSteps" aria-hidden="true"></div>
+    <h3 id="sellTitle"></h3>
+    <div id="sellBody"></div>
+    <p id="sellError" class="signup-error" role="alert" hidden></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" id="sellBack">Back</button>
+      <button type="button" class="btn btn-primary" id="sellNext">Continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite" role="status"></div>
+<script src="./js/toast.js"></script>
+<script src="./js/app-config.js"></script>
+<script src="./js/offline.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/filters.js"></script>
+<script src="./js/sell.js"></script>
+</body>
+</html>

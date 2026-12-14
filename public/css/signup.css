@@ -1,0 +1,99 @@
+/* Signup page only. Layered on top of style.css (the marketplace theme). */
+.signup-main { padding: 22px 0 56px; }
+.signup-page { max-width: 860px; }
+.signup-title { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+.signup-lead { color: var(--text-dim); margin-bottom: 18px; line-height: 1.6; }
+.signup-warning {
+  display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--radius-lg);
+  background: var(--warn-soft); border: 1px solid rgba(231, 118, 0, 0.45); margin-bottom: 22px;
+}
+.signup-warning i { color: var(--accent); margin-top: 3px; }
+.signup-warning ul { margin: 6px 0 0 18px; padding: 0; line-height: 1.6; }
+.signup-form { display: flex; flex-direction: column; gap: 18px; }
+.signup-part {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 18px 18px 6px; margin: 0; min-width: 0;
+}
+.signup-part legend { font-size: 16px; font-weight: 700; padding: 0 6px; display: flex; align-items: center; gap: 8px; }
+.part-no {
+  display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+  border-radius: 50%; background: var(--btn-yellow); color: #0f1111; font-size: 13px; font-weight: 700;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.span-2 { grid-column: 1 / -1; }
+.field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+.radio-row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+.radio-row label { display: inline-flex; align-items: center; gap: 6px; }
+.hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+.plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.plan-card {
+  position: relative; display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+  border: 2px solid var(--border); border-radius: var(--radius-lg); padding: 16px; background: var(--surface);
+}
+.plan-card input[type="radio"] { position: absolute; top: 14px; right: 14px; accent-color: var(--accent); }
+.plan-card:has(input:checked) { border-color: var(--focus); box-shadow: 0 0 0 3px rgba(228, 121, 17, 0.2); }
+.plan-card-premium .plan-badge {
+  align-self: flex-start; font-size: 11px; font-weight: 700; text-transform: uppercase;
+  background: var(--btn-yellow); color: #0f1111; border-radius: 3px; padding: 2px 7px; margin-bottom: 4px;
+}
+.plan-name { font-size: 18px; font-weight: 700; }
+.plan-price { font-size: 26px; font-weight: 700; color: var(--text); }
+.plan-price small { font-size: 13px; font-weight: 400; color: var(--text-dim); }
+.plan-kwacha { font-size: 12.5px; color: var(--text-dim); }
+.plan-price-alt { font-size: 13.5px; margin-top: 6px; }
+.plan-save { color: var(--ok); font-weight: 700; margin-left: 4px; }
+.plan-list { margin: 10px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.6; color: var(--text-dim); }
+.billing-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.pay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pay-card {
+  display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 12px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: 14px;
+}
+.pay-card:has(input:checked) { border-color: var(--focus); box-shadow: 0 0 0 3px rgba(228, 121, 17, 0.2); }
+.pay-card-disabled { opacity: .55; cursor: not-allowed; }
+.pay-card em { font-style: normal; font-size: 12px; color: var(--text-dim); }
+.checks { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 14px; font-size: 14px; line-height: 1.5; }
+.checks label { display: flex; gap: 8px; align-items: flex-start; }
+.checks a { color: var(--link); }
+.signup-error {
+  background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(204, 12, 57, 0.35);
+  border-radius: var(--radius); padding: 10px 12px; font-size: 14px;
+}
+.signup-actions { display: flex; justify-content: flex-end; }
+.btn-lg { padding: 12px 26px; font-size: 15px; }
+.payment-panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  padding: 22px; margin-top: 18px; line-height: 1.6;
+}
+.payment-panel h2 { font-size: 20px; display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.payment-panel h2 i { color: var(--ok); }
+.pay-details { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.pay-details > div {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: var(--surface-2); border-radius: var(--radius); padding: 10px 14px;
+}
+.pay-label { color: var(--text-dim); font-size: 13px; }
+.pay-value { font-weight: 700; font-size: 16px; overflow-wrap: anywhere; }
+.pay-notice { margin-top: 12px; font-size: 14px; color: var(--text-dim); }
+.footer-links { display: flex; gap: 6px 22px; justify-content: center; flex-wrap: wrap; padding: 22px 0 6px; }
+.footer-links a { color: #c9d1d9; text-decoration: none; font-size: 13px; }
+.footer-links a:hover { color: #f2a93b; text-decoration: underline; }
+@media (max-width: 767px) {
+  .grid-2, .plan-grid, .pay-grid { grid-template-columns: 1fr; }
+  .signup-title { font-size: 22px; }
+}
+
+/* Radio and checkbox inputs inside cards must not inherit the text-field
+   box styling (that gave the Airtel option its oversized outline). */
+.field input[type="radio"],
+.field input[type="checkbox"],
+.checks input[type="checkbox"],
+.radio-row input[type="radio"],
+.plan-card input[type="radio"],
+.pay-card input[type="radio"] {
+  width: 16px; height: 16px; padding: 0; margin: 0; border: 0; background: none;
+  box-shadow: none; accent-color: var(--accent); flex-shrink: 0;
+}
+.pay-card:focus-within, .plan-card:focus-within {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+}

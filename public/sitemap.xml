@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Replace the <loc> below with the site's real deployed URL before
+     going live — sitemaps should use absolute URLs. Only one entry
+     exists because Stock/New/Misc/Gallery are sections of the same
+     page (client-rendered), not separate URLs; /dashboard.html is
+     intentionally excluded (see robots.txt). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>/</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

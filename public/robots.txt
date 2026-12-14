@@ -1,0 +1,60 @@
+# All Needs — robots.txt
+# General crawlers
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /dashboard-manifest.json
+
+# Search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /dashboard.html
+
+# AI / answer-engine crawlers — explicitly welcomed so All Needs can be
+# found and cited by AI assistants and answer engines, not just classic
+# search results.
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /dashboard.html
+
+User-agent: CCBot
+Allow: /
+Disallow: /dashboard.html
+
+Sitemap: /sitemap.xml

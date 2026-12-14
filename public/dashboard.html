@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merchant Dashboard — All Needs</title>
+<meta name="robots" content="noindex, nofollow">
+
+<!-- PWA -->
+<link rel="manifest" href="./dashboard-manifest.json">
+<meta name="theme-color" content="#131921">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AN Dashboard">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="icon" href="./assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="icon" href="./assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="./css/style.css">
+<link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body>
+
+<!-- ============ LOGIN GATE ============ -->
+<div class="login-gate" id="loginGate">
+  <div class="login-card">
+    <div class="brand-row">
+      <img src="./assets/logo.png" alt="All Needs logo" class="hero-logo" style="width:38px;height:38px;">
+      <div>
+        <h1>Merchant login</h1>
+        <p class="sub">All Needs dashboard</p>
+      </div>
+    </div>
+    <form class="login-form" id="loginForm">
+      <div class="field">
+        <label for="loginUsername">Business or branch name</label>
+        <input type="text" id="loginUsername" name="username" required autocomplete="username" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" name="password" required autocomplete="current-password">
+      </div>
+      <p class="field-hint" id="loginError" style="color:var(--danger);margin-bottom:12px;" hidden></p>
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-right-to-bracket"></i>Log in</button>
+    </form>
+    <a class="btn btn-ghost login-signup" href="./signup.html" title="Create a merchant account"><i class="fa-solid fa-user-plus"></i>Create a merchant account</a>
+    <a class="btn btn-ghost login-back" href="./index.html" title="Back to the storefront"><i class="fa-solid fa-arrow-left"></i>Back to home</a>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="dashboard-shell" id="dashboardShell">
+
+  <header class="hero" id="siteHeader">
+    <div class="page">
+      <div class="hero-row">
+        <div class="hero-brand">
+          <img src="./assets/logo.png" alt="All Needs logo" class="hero-logo" id="siteLogo">
+          <div class="hero-titles">
+            <h1>All Needs <span class="branch-badge" id="branchBadge" hidden></span></h1>
+            <p>Merchant Dashboard</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button class="icon-btn" id="installAppBtn" type="button" aria-label="Install app" title="Install app" hidden>
+            <i class="fa-solid fa-download"></i>
+          </button>
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light/dark mode" title="Toggle light/dark mode">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+          </button>
+          <button class="icon-btn" id="logoutBtn" type="button" aria-label="Log out" title="Log out">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav dash-tabs" aria-label="Dashboard sections">
+    <div class="topnav-inner">
+      <button class="nav-tab dash-tab" data-tab="overview" title="Overview" aria-label="Overview"><i class="fa-solid fa-table-list nav-icon"></i><span class="nav-label">Overview</span></button>
+      <a class="nav-tab" href="./sell.html" title="Sell" aria-label="Sell"><i class="fa-solid fa-cash-register nav-icon"></i><span class="nav-label">Sell</span></a>
+      <button class="nav-tab dash-tab" data-tab="stock" aria-current="true" title="Stock" aria-label="Stock"><i class="fa-solid fa-boxes-stacked nav-icon"></i><span class="nav-label">Stock</span></button>
+      <button class="nav-tab dash-tab" data-tab="new" title="New" aria-label="New"><i class="fa-solid fa-star nav-icon"></i><span class="nav-label">New</span></button>
+      <button class="nav-tab dash-tab" data-tab="misc" title="Misc" aria-label="Misc"><i class="fa-solid fa-toolbox nav-icon"></i><span class="nav-label">Misc</span></button>
+      <button class="nav-tab dash-tab" data-tab="gallery" title="Gallery" aria-label="Gallery"><i class="fa-solid fa-images nav-icon"></i><span class="nav-label">Gallery</span></button>
+      <button class="nav-tab dash-tab" data-tab="manage" title="Manage" aria-label="Manage"><i class="fa-solid fa-sliders nav-icon"></i><span class="nav-label">Manage</span></button>
+      <button class="nav-tab dash-tab" data-tab="sort" title="Sort" aria-label="Sort"><i class="fa-solid fa-arrow-down-wide-short nav-icon"></i><span class="nav-label">Sort</span></button>
+      <button class="nav-tab dash-tab" data-tab="add" title="Add item" aria-label="Add item"><i class="fa-solid fa-plus nav-icon"></i><span class="nav-label">Add item</span></button>
+      <button class="nav-tab dash-tab" data-tab="pricing" title="Pricing" aria-label="Pricing"><i class="fa-solid fa-tags nav-icon"></i><span class="nav-label">Pricing</span></button>
+      <button class="nav-tab dash-tab" data-tab="inbox" title="Inbox" aria-label="Inbox"><i class="fa-solid fa-inbox nav-icon"></i><span class="nav-label">Inbox</span><span class="tab-badge" id="inboxBadge" hidden></span></button>
+      <div class="nav-spacer"></div>
+      <button class="nav-collapse-btn icon-btn" id="navCollapseBtn" aria-label="Collapse menu" title="Collapse menu">
+        <i class="fa-solid fa-angles-left"></i>
+      </button>
+    </div>
+  </nav>
+
+  <div class="app-content" id="appContent">
+
+  <div class="page">
+
+    <!-- Dashboard-wide search — filters whichever tab is currently open,
+         rendered the way that tab normally renders its data (cards, table
+         rows, etc). Hidden on tabs with nothing to search (Add item). -->
+    <div class="dash-search" id="dashSearch">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="dashSearchInput" placeholder="Search this page — exact phrase, case-insensitive…" autocomplete="off">
+      <button type="button" id="dashSearchClear" title="Clear search" aria-label="Clear search" hidden>
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- ---- Overview ---- -->
+    <section class="dash-panel" id="panel-overview">
+      <div class="panel-heading"><div><h2>Overview</h2><p id="overviewNote">Totals per model. Each owner is listed separately.</p></div></div>
+      <div id="overviewList" class="overview-list"></div>
+      <div id="overviewClients" class="overview-clients" hidden></div>
+    </section>
+
+    <!-- ---- Browse (Stock/New/Misc) ---- -->
+    <section class="dash-panel is-active" id="panel-browse">
+      <div class="panel-heading">
+        <div>
+          <h2>Listings</h2>
+          <p>Browse what's live on the storefront. Remove delists an item without deleting its model or price record.</p>
+        </div>
+        <div class="layout-toggle" id="layoutToggle" role="group" aria-label="Layout">
+          <button data-layout="grid" aria-pressed="true" aria-label="Grid view" title="Grid view"><i class="fa-solid fa-table-cells"></i></button>
+          <button data-layout="list" aria-pressed="false" aria-label="List view" title="List view"><i class="fa-solid fa-list"></i></button>
+        </div>
+      </div>
+      <div class="section-heading">
+        <span class="section-count" id="sectionCount"></span>
+      </div>
+<div class="filter-bar" id="browseFilters" aria-label="Filter"></div>
+      <div class="items-wrap is-grid" id="itemsWrap"></div>
+    </section>
+
+    <!-- ---- Manage (stock control) ---- -->
+    <!-- ---- Gallery ---- -->
+    <section class="dash-panel" id="panel-gallery">
+      <div class="panel-heading">
+        <div>
+          <h2>Gallery</h2>
+          <p>Upload standalone shop photos here. Any phone item's own photos already show up in the Gallery automatically — no need to re-upload them.</p>
+        </div>
+      </div>
+
+      <form class="form-card" id="galleryAddForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="galleryModel">Item / model name</label>
+            <input type="text" id="galleryModel" name="model_name" placeholder="e.g. Shop front display" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="galleryPrice">Manual price <span style="text-transform:none;color:var(--text-faint);">(optional)</span></label>
+            <input type="number" id="galleryPrice" name="manual_price" min="0" step="0.01" placeholder="Optional">
+          </div>
+          <div class="field span-2">
+            <label for="galleryDescription">Description <span style="text-transform:none;color:var(--text-faint);">(optional)</span></label>
+            <textarea id="galleryDescription" name="description" placeholder="Short description, under 50 words"></textarea>
+            <div class="field-hint" id="galleryDescCount">0/50 words</div>
+          </div>
+          <div class="field span-2">
+            <label>Image <span style="text-transform:none;color:var(--text-faint);">(1 image, under 500KB)</span></label>
+            <div class="image-drop" id="galleryImageDrop" title="Click to choose an image">
+              <i class="fa-solid fa-image"></i> Click to add an image
+            </div>
+            <input type="file" id="galleryImageInput" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="image-previews" id="galleryImagePreview"></div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="gallerySubmitBtn"><i class="fa-solid fa-plus"></i>Add to gallery</button>
+        </div>
+      </form>
+
+      <div class="gallery-grid gallery-grid-dash" id="galleryDashGrid"></div>
+    </section>
+
+    <section class="dash-panel" id="panel-manage">
+      <div class="panel-heading">
+        <div>
+          <h2>Manage stock</h2>
+          <p>Every item currently listed anywhere (Stock, New, and/or Misc), shown once each. Set a value to 0 to pull it from the storefront without deleting it — the model and its price stay on file. Announcements aren't shown here since they have no stock.</p>
+        </div>
+        <button class="btn btn-ghost" id="manageSelectToggle" type="button"><i class="fa-solid fa-square-check"></i>Select more</button>
+      </div>
+
+      <div class="batch-bar" id="manageBatchBar" hidden>
+        <span class="batch-count" id="manageSelectedCount">0 selected</span>
+        <div class="batch-bar-actions">
+          <button class="btn btn-ghost" id="batchPriceBtn" type="button"><i class="fa-solid fa-tags"></i>Set uniform price</button>
+          <button class="btn btn-remove" id="batchRemoveBtn" type="button"><i class="fa-solid fa-trash"></i>Remove selected</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="manageFilters" aria-label="Filter"></div>
+      <div class="manage-table-wrap">
+        <table class="manage-table">
+          <thead>
+            <tr><th class="manage-select-col" id="manageSelectHeadCell" hidden></th><th>Item</th><th>Type</th><th>Listed on</th><th>In stock</th><th></th></tr>
+          </thead>
+          <tbody id="manageTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---- Sort (demand priority / low-stock thresholds) ---- -->
+    <section class="dash-panel" id="panel-sort">
+      <div class="panel-heading">
+        <div>
+          <h2>Sort</h2>
+          <p>Set how many units of a model count as "low" for it specifically — high-demand items can be flagged sooner, slow movers later. This one value drives the Inbox alert, Create Inquiry, and the LOW badge everywhere. Unset models default to 5.</p>
+        </div>
+        <button class="btn btn-ghost" id="sortSelectToggle" type="button"><i class="fa-solid fa-square-check"></i>Select more</button>
+      </div>
+
+      <div class="batch-bar" id="sortBatchBar" hidden>
+        <span class="batch-count" id="sortSelectedCount">0 selected</span>
+        <div class="batch-bar-actions">
+          <button class="btn btn-primary" id="sortProceedBtn" type="button"><i class="fa-solid fa-arrow-right"></i>Proceed</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="sortFilters" aria-label="Filter"></div>
+      <div class="manage-table-wrap">
+        <table class="manage-table">
+          <thead>
+            <tr><th class="manage-select-col" id="sortSelectHeadCell" hidden></th><th>Item</th><th>Type</th><th>In stock</th><th>Considered low when under</th></tr>
+          </thead>
+          <tbody id="sortTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---- Add item ---- -->
+    <section class="dash-panel" id="panel-add">
+      <div class="panel-heading">
+        <div>
+          <h2>Add item</h2>
+          <p>List a new item on the storefront. Add one, and you can keep adding more of the same type without reselecting it.</p>
+        </div>
+      </div>
+
+      <div class="batch-indicator" id="batchIndicator" hidden>
+        <span><i class="fa-solid fa-layer-group"></i> Batch under <strong id="batchIndicatorType"></strong> — <span id="batchIndicatorCount">0</span> pending. Nothing is saved until you finish.</span>
+        <span class="batch-indicator-actions">
+          <button type="button" class="btn btn-ghost" id="batchCancelEditBtn" hidden><i class="fa-solid fa-rotate-left"></i>Cancel edit</button>
+          <button type="button" class="btn btn-remove" id="batchDiscardBtn"><i class="fa-solid fa-trash"></i>Discard batch</button>
+          <button type="button" class="btn btn-primary" id="batchFinishBtn" disabled><i class="fa-solid fa-check"></i>Finish batch</button>
+        </span>
+      </div>
+      <div class="batch-list" id="batchList" hidden></div>
+      <div class="custom-type-prompt" id="customTypePrompt" hidden role="status">
+        <span class="confirm-question" id="customTypePromptText"></span>
+        <span class="batch-indicator-actions">
+          <button type="button" class="btn btn-primary" id="customTypeYes">Yes, add it</button>
+          <button type="button" class="btn btn-ghost" id="customTypeNo">No</button>
+        </span>
+      </div>
+
+      <form class="form-card bulk-card" id="bulkAddForm">
+        <div class="bulk-title"><i class="fa-solid fa-boxes-stacked"></i> Bulk add — main models only (LCD, screens, chargers, C/C and other categories)</div>
+        <p class="inbox-meta">Enter the model and how many pieces you are adding. The number is added to the model's current stock, so the total is always correct.</p>
+        <div class="form-grid">
+          <div class="field"><label for="bulkModel">Main model</label><select id="bulkModel" required><option value="">Choose…</option><option value="LCD">LCD</option><option value="Big screens">Big screens</option><option value="Middle screens">Middle screens</option><option value="Small screens">Small screens</option><option value="Back cover">Back cover</option><option value="Housing">Housing</option><option value="Screen protector">Screen protector</option><option value="Smartphone batteries">Smartphone batteries</option><option value="C/C">C/C</option><option value="Charger">Charger</option><option value="Cable">Cable</option><option value="Pouch">Pouch</option><option value="Speaker">Speaker</option><option value="Headset">Headset</option><option value="Memory card">Memory card</option><option value="Glue">Glue</option></select></div>
+          <div class="field"><label for="bulkCount">Pieces to add</label><input type="number" id="bulkCount" min="1" max="100000" step="1" required></div>
+        </div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary" id="bulkSubmitBtn"><i class="fa-solid fa-plus"></i>Add to stock</button></div>
+      </form>
+
+      <form class="form-card" id="addItemForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="itemType">Type</label>
+            <select id="itemType" name="type" required>
+              <option value="" selected disabled>Choose a type first</option>
+              <option value="phone">Phone</option>
+              <option value="lcd">LCD</option>
+              <option value="big screens">Big screens</option>
+              <option value="middle screens">Middle screens</option>
+              <option value="small screens">Small screens</option>
+              <option value="screen protector">Screen protector</option>
+              <option value="back cover">Back cover</option>
+              <option value="housing">Housing</option>
+              <option value="c/c">C/C</option>
+              <option value="charger">Charger</option>
+              <option value="smartphone batteries">Smartphone batteries</option>
+              <option value="battery">Battery</option>
+              <option value="cable">Cable</option>
+              <option value="pouch">Pouch</option>
+              <option value="speaker">Speaker</option>
+              <option value="headset">Headset</option>
+              <option value="memory">Memory card</option>
+              <option value="glue">Glue</option>
+              <option value="engine">Engine</option>
+              <option value="sub">Sub</option>
+              <option value="announcement">Announcement (New page only)</option>
+              <option value="other">Other</option>
+              <option value="__custom__">Custom (type your own)…</option>
+            </select>
+          </div>
+
+          <div class="field span-2" id="customTypeField" hidden>
+            <label for="itemTypeCustom">Custom type name</label>
+            <input type="text" id="itemTypeCustom" maxlength="40" placeholder="e.g. Charger cable">
+          </div>
+
+          <div class="field autocomplete-wrap">
+            <label for="itemModel">Model / name</label>
+            <input type="text" id="itemModel" name="model_name" placeholder="e.g. Tecno Spark 20" required autocomplete="off">
+            <div class="autocomplete-list" id="modelSuggestions"></div>
+          </div>
+
+          <div class="field span-2" id="mergeField">
+            <label class="checkbox-item" id="mergeLabel"><input type="checkbox" id="mergeExisting"> Count this under the model's existing total (not a new item)</label>
+            <div class="field-hint" id="mergeHint"></div>
+          </div>
+
+          <div class="field span-2">
+            <label for="itemDescription">Description <span style="text-transform:none;color:var(--text-faint);">(optional — list view only)</span></label>
+            <textarea id="itemDescription" name="description" placeholder="Short description, under 50 words"></textarea>
+            <div class="field-hint" id="descCount">0/50 words</div>
+          </div>
+
+          <div class="field" id="stockField">
+            <label for="itemStock">Number in stock</label>
+            <input type="number" id="itemStock" name="stock_count" min="0" step="1" required>
+          </div>
+
+          <div class="field" id="manualPriceField">
+            <label for="itemManualPrice">Manual price <span style="text-transform:none;color:var(--text-faint);">(used only if no Pricing entry matches)</span></label>
+            <input type="number" id="itemManualPrice" name="manual_price" min="0" step="0.01" placeholder="Optional">
+          </div>
+
+          <div class="field span-2" id="imagesField">
+            <label>Images <span style="text-transform:none;color:var(--text-faint);">(phone type only — up to 3, under 200KB each)</span></label>
+            <div class="image-drop is-disabled" id="imageDrop">
+              <i class="fa-solid fa-image"></i> Click to add images
+            </div>
+            <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp" multiple hidden>
+            <div class="image-previews" id="imagePreviews"></div>
+          </div>
+
+          <div class="field span-2" id="targetField">
+            <label>List on</label>
+            <div class="checkbox-row">
+              <label class="checkbox-item"><input type="checkbox" name="target" value="stock"> Stock</label>
+              <label class="checkbox-item"><input type="checkbox" name="target" value="new"> New</label>
+              <label class="checkbox-item"><input type="checkbox" name="target" value="misc"> Misc</label>
+            </div>
+            <div class="field-hint" id="announcementTargetHint" hidden>Announcements are always listed on New only.</div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="addItemSubmitBtn"><i class="fa-solid fa-plus"></i>Add item</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ---- Pricing ---- -->
+    <section class="dash-panel" id="panel-pricing">
+      <div class="panel-heading">
+        <div>
+          <h2>Pricing</h2>
+          <p>Set a price per model. Any item using that model name picks up the price automatically.</p>
+        </div>
+      </div>
+
+      <form class="pricing-form" id="pricingForm">
+        <div class="field autocomplete-wrap">
+          <label for="pricingModel">Model</label>
+          <input type="text" id="pricingModel" name="model_name" placeholder="e.g. Tecno Spark 20" required autocomplete="off">
+          <div class="autocomplete-list" id="pricingModelSuggestions"></div>
+        </div>
+        <div class="field">
+          <label for="pricingPrice">Price (K)</label>
+          <input type="number" id="pricingPrice" name="price" min="0" step="0.01" required>
+        </div>
+        <button type="submit" class="btn btn-primary"><span id="pricingSubmitLabel">Save price</span></button>
+      </form>
+
+      <div class="filter-bar" id="pricingFilters" aria-label="Filter"></div>
+      <div class="manage-table-wrap">
+        <table class="pricing-table">
+          <thead>
+            <tr><th>Model</th><th>Price</th><th></th></tr>
+          </thead>
+          <tbody id="pricingTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ---- Inbox ---- -->
+    <section class="dash-panel" id="panel-inbox">
+      <div class="panel-heading">
+        <div>
+          <h2>Inbox</h2>
+          <p>Client suggestions and low-stock alerts. Depleted/low alerts clear on their own after 48 hours; suggestions are kept for 3 weeks.</p>
+        </div>
+        <button class="btn btn-ghost" id="createInquiryBtn"><i class="fa-solid fa-file-lines"></i>Create Inquiry</button>
+      </div>
+      <div id="signupSection" hidden>
+        <h3 class="inbox-section-title"><i class="fa-solid fa-user-plus"></i> New merchant signups <span class="inbox-note">kept for 30 days</span></h3>
+        <div class="inbox-list" id="signupList"></div>
+      </div>
+      <div id="branchesSection" hidden>
+        <h3 class="inbox-section-title"><i class="fa-solid fa-code-branch"></i> Branches</h3>
+        <div class="compose-box">
+          <label class="field-label" for="branchClient">Client account</label>
+          <select id="branchClient"></select>
+          <label class="field-label" for="branchName">Branch name (unique)</label>
+          <input id="branchName" maxlength="60" placeholder="e.g. Kabwata branch">
+          <div class="compose-actions">
+            <span class="inbox-meta">Each branch has one password, shared by its staff. Branches need a Premium client.</span>
+            <button type="button" class="btn btn-primary" id="branchCreateBtn"><i class="fa-solid fa-plus"></i>Create branch</button>
+          </div>
+        </div>
+        <div class="inbox-list" id="branchesList"></div>
+      </div>
+      <div id="merchantsSection" hidden>
+        <h3 class="inbox-section-title"><i class="fa-solid fa-store"></i> Client accounts</h3>
+        <div class="compose-box">
+          <label class="field-label" for="composeText">Message to selected clients</label>
+          <textarea id="composeText" rows="3" maxlength="1000" placeholder="Write a message from All Needs…"></textarea>
+          <div class="compose-actions">
+            <span class="inbox-meta" id="composeCount">0 selected</span>
+            <button type="button" class="btn btn-primary" id="composeSend" disabled><i class="fa-solid fa-paper-plane"></i>Send message</button>
+          </div>
+        </div>
+        <div class="inbox-list" id="merchantsList"></div>
+      </div>
+      <div id="messagesSection" hidden>
+        <h3 class="inbox-section-title"><i class="fa-solid fa-envelope"></i> Messages from All Needs <span class="inbox-note">kept for 30 days</span></h3>
+        <div class="inbox-list" id="messagesList"></div>
+      </div>
+      <div class="push-box">
+        <button type="button" class="btn btn-primary" id="pushEnableBtn" hidden><i class="fa-solid fa-bell"></i>Turn on notifications</button>
+        <div class="push-ios-help" id="pushIosHelp" hidden>
+          <strong>To get notifications on iPhone:</strong>
+          <ol>
+            <li>Tap the Share button in Safari.</li>
+            <li>Choose <em>Add to Home Screen</em>.</li>
+            <li>Open All Needs from your home screen, then tap <em>Turn on notifications</em>.</li>
+          </ol>
+        </div>
+        <span class="inbox-meta" id="pushStatus" role="status"></span>
+      </div>
+      <h3 class="inbox-section-title" id="notificationsTitle">Notifications</h3>
+      <div id="salesSection" hidden>
+        <h3 class="inbox-section-title"><i class="fa-solid fa-cash-register"></i> Sales <span class="inbox-note">every confirmed sale</span></h3>
+        <div class="compose-box">
+          <div class="grid-2">
+            <div class="field"><label for="reportFrom">From</label><input type="date" id="reportFrom"></div>
+            <div class="field"><label for="reportTo">To</label><input type="date" id="reportTo"></div>
+          </div>
+          <div class="compose-actions">
+            <button type="button" class="btn btn-ghost" id="salesShowBtn"><i class="fa-solid fa-list"></i>Show sales</button>
+            <button type="button" class="btn btn-primary" id="reportDownloadBtn"><i class="fa-solid fa-download"></i>Download sales report</button>
+          </div>
+        </div>
+        <div class="inbox-list" id="salesList"></div>
+      </div>
+      <div class="inbox-list" id="inboxList"></div>
+    </section>
+
+  </div>
+  </div><!-- /.app-content -->
+</div>
+
+<!-- Create Inquiry modal -->
+<div class="modal-backdrop" id="inquiryModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inquiryModalTitle">
+    <div class="modal-icon"><i class="fa-solid fa-file-lines"></i></div>
+    <h3 id="inquiryModalTitle">Create Inquiry</h3>
+    <p>Pick a start date &amp; time. We'll list every stock item that has been depleted or fallen below 5 units since then, as a downloadable .txt file.</p>
+    <form id="inquiryForm">
+      <div class="field">
+        <label for="inquirySince">From</label>
+        <input type="datetime-local" id="inquirySince" name="since" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="inquiryCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-download"></i>Generate</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Set uniform price modal (Manage batch action) -->
+<div class="modal-backdrop" id="batchPriceModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="batchPriceModalTitle">
+    <div class="modal-icon"><i class="fa-solid fa-tags"></i></div>
+    <h3 id="batchPriceModalTitle">Set uniform price</h3>
+    <p id="batchPriceModalCount">Apply one price to every model among the selected items.</p>
+    <form id="batchPriceForm">
+      <div class="field">
+        <label for="batchPriceInput">Price (K)</label>
+        <input type="number" id="batchPriceInput" min="0" step="0.01" required>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="batchPriceCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i>Apply</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Sort: set demand-priority threshold modal -->
+<div class="modal-backdrop" id="thresholdModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="thresholdModalTitle">
+    <div class="modal-icon"><i class="fa-solid fa-arrow-down-wide-short"></i></div>
+    <h3 id="thresholdModalTitle">Set demand priority</h3>
+    <p id="thresholdModalCount">Choose the stock level under which these items count as low.</p>
+    <form id="thresholdForm">
+      <div class="field">
+        <label for="thresholdInput">Considered low when stock is under</label>
+        <input type="number" id="thresholdInput" min="0" step="1" required placeholder="e.g. 5">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="thresholdCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i>Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button type="button" class="scroll-bottom-btn scroll-top-btn" id="scrollTopBtn" title="Back to top" aria-label="Back to top" hidden>
+  <i class="fa-solid fa-arrow-up"></i>
+  <span class="scroll-bottom-label">Top</span>
+</button>
+
+<button type="button" class="scroll-bottom-btn" id="scrollBottomBtn" title="Scroll to bottom" aria-label="Scroll to bottom" hidden>
+  <i class="fa-solid fa-arrow-down"></i>
+  <span class="scroll-bottom-label">Bottom</span>
+</button>
+
+<div class="toast-container" id="toastContainer" aria-live="polite" role="status"></div>
+
+<script src="./js/icons.js"></script>
+<script src="./js/ui-shell.js"></script>
+<script src="./js/pwa.js"></script>
+<script src="./js/toast.js"></script>
+<script src="./js/app-config.js"></script>
+<script src="./js/api.js"></script>
+<script src="./js/whatsapp.js"></script>
+<script src="./js/filters.js"></script>
+<script src="./js/dashboard.js"></script>
+<script src="./js/push.js"></script>
+</body>
+</html>
