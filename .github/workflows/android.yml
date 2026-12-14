@@ -25,8 +25,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up the Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licences (non-interactive)
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then SDKMANAGER=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1); fi
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
 
       - name: Install dependencies
         run: npm install
